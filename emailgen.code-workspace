@@ -48,7 +48,8 @@
         "other": true,
         "comments": false,
         "strings": false
-      }
+      },
+      "diffEditor.ignoreTrimWhitespace": true
     },
 
     // Markdown settings
