@@ -1,10 +1,13 @@
 # AtomicMail Provider
 
-Implementation for AtomicMail (https://atomicmail.io) email service automation.
+## Implementation for AtomicMail email service automation
+
+This provider integrates with AtomicMail (https://atomicmail.io) for automated email account creation and testing.
 
 ## Overview
 
-AtomicMail is a **personal encrypted email provider** similar to ProtonMail. It offers:
+AtomicMail is a **personal encrypted email provider** similar to ProtonMail. It offers
+
 - End-to-end encryption for messages
 - Zero-access encryption (provider cannot read emails)
 - Email aliases for privacy
