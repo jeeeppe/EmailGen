@@ -3,6 +3,7 @@
 ## Common Commands
 
 ### Launch Roo Code
+
 ```bash
 # With free models (recommended start)
 ./roo-code/scripts/launch.sh kimi-k2-free
@@ -21,6 +22,7 @@
 ```
 
 ### Check Configuration
+
 ```bash
 # Show current config
 ./roo-code/scripts/show-config.sh
@@ -48,25 +50,31 @@
 ## Mode Guide
 
 ### Architect Mode
+
 **Use for:** Planning, architecture, design decisions
 
 **Example prompts:**
+
 - "Design the architecture for a new provider"
 - "Plan how to refactor the CAPTCHA handling"
 - "Break down this feature into implementation steps"
 
 ### Code Mode
+
 **Use for:** Writing code, refactoring, implementation
 
 **Example prompts:**
+
 - "Implement the signup flow for Yahoo Mail"
 - "Refactor main.py to use a base class"
 - "Fix the timeout handling in this function"
 
 ### Act Mode
+
 **Use for:** Executing plans, repetitive tasks
 
 **Example prompts:**
+
 - "Add screenshot capture to all error handlers"
 - "Generate tests for all providers"
 - "Update documentation in all README files"
@@ -82,10 +90,12 @@
 ## API Keys Required
 
 ### Minimum (Free)
+
 - `GOOGLE_AI_API_KEY` - Get at https://makersuite.google.com/app/apikey
 - `OPENROUTER_API_KEY` - Get at https://openrouter.ai/keys
 
 ### Optional (Premium)
+
 - `ANTHROPIC_API_KEY` - Get at https://console.anthropic.com/
 - `OPENAI_API_KEY` - Get at https://platform.openai.com/api-keys
 
@@ -119,6 +129,7 @@
 ## Common Tasks
 
 ### Implement New Provider
+
 ```bash
 ./roo-code/scripts/launch.sh emailgen-development
 
@@ -128,6 +139,7 @@ then use that pattern to implement Yahoo Mail provider"
 ```
 
 ### Debug Issue
+
 ```bash
 ./roo-code/scripts/launch.sh hybrid-balanced
 
@@ -138,6 +150,7 @@ Debug and fix the issue."
 ```
 
 ### Refactor Code
+
 ```bash
 ./roo-code/scripts/launch.sh cost-optimized
 
@@ -147,6 +160,7 @@ into a shared base class in utils/browser.py"
 ```
 
 ### Add Tests
+
 ```bash
 ./roo-code/scripts/launch.sh cost-optimized
 
@@ -157,7 +171,7 @@ providers/protonmail/main.py"
 
 ## Files and Directories
 
-```
+```bash
 roo-code/
 ├── README.md                    # Main documentation
 ├── configs/
