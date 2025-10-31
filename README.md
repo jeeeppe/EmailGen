@@ -137,41 +137,37 @@ Continue is pre-configured with EmailGen-specific commands:
 
 See `.continue/config.json` for full configuration.
 
-## Project structure
+## Project Structure
 
-- `providers/`: Each subfolder is a provider implementation.
-- `REQUIREMENTS.md`: Project goals, scope, and acceptance criteria.
-- `VPN.md`: VPN configuration instructions.
-- `.continue/`: AI assistant configuration and prompts
-- `CLAUDE.md`: Project context for AI tools
+- **`providers/`**: Contains a separate, self-contained implementation for each of the 5 email providers.
+- **`tests/`**: A comprehensive test suite that validates infrastructure, schema, and provider functionality.
+- **`REQUIREMENTS.md`**: Outlines the project's goals, scope, and acceptance criteria.
+- **`TESTING.md`**: Detailed documentation of the test suite and instructions for running tests.
+- **`VPN.md`**: Instructions for configuring a VPN for use with the providers.
+- **`CLAUDE.md`**: Provides context and guidance for the AI assistant.
+- **`.continue/`**: Configuration files for the Continue AI assistant.
 
-## Tree
+### Directory Tree
 
-```bash
+```
 .
-├── PROVIDERS.md
+├── providers/
+│   ├── atomicmail/
+│   ├── guerrillamail/
+│   ├── mailinator/
+│   ├── protonmail/
+│   └── tmail/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── test_infrastructure.py
+│   └── test_schema_validation.py
+├── .dockerignore
+├── .gitignore
+├── docker-compose.yml
+├── Makefile
+├── README.md
 ├── REQUIREMENTS.md
 ├── TESTING.md
-├── VPN.md
-└── providers
-    ├── VPNs
-    │   ├── artifacts
-    │   ├── .env.example
-    │   ├── Dockerfile
-    │   ├── main.py # VPN setup example
-    │   └── run.sh # VPN setup example
-    ├── example_provider
-    │   ├── artifacts
-    │   ├── .env.example
-    │   ├── Dockerfile
-    │   ├── main.py
-    │   └── run.sh
-    └── protonmail
-        ├── artifacts
-        ├── .env.example
-        ├── Dockerfile
-        ├── main.py
-        └── run.sh
+└── run_tests.sh
 ```
-
-## Contributing
