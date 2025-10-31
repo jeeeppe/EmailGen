@@ -1,0 +1,264 @@
+version: '3.8'
+
+# EmailGen Docker Compose Configuration
+# Orchestrates all email providers with shared networking and volumes
+
+services:
+  # ProtonMail Provider
+  protonmail:
+    build:
+      context: ./providers/protonmail
+      dockerfile: Dockerfile
+    image: emailgen-protonmail:latest
+    container_name: emailgen-protonmail
+    env_file:
+      - ./providers/protonmail/.env
+    environment:
+      - RUN_ID=${RUN_ID:-compose_run}
+      - HEADLESS=${HEADLESS:-true}
+      - VERIFICATION_TIMEOUT=${VERIFICATION_TIMEOUT:-600}
+    volumes:
+      - ./providers/protonmail/artifacts:/app/artifacts
+      - ./logs/protonmail:/app/logs
+      - shared-data:/app/shared
+    networks:
+      - emailgen-network
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # AtomicMail Provider
+  atomicmail:
+    build:
+      context: ./providers/atomicmail
+      dockerfile: Dockerfile
+    image: emailgen-atomicmail:latest
+    container_name: emailgen-atomicmail
+    env_file:
+      - ./providers/atomicmail/.env
+    environment:
+      - RUN_ID=${RUN_ID:-compose_run}
+      - HEADLESS=${HEADLESS:-true}
+      - VERIFICATION_TIMEOUT=${VERIFICATION_TIMEOUT:-600}
+    volumes:
+      - ./providers/atomicmail/artifacts:/app/artifacts
+      - ./logs/atomicmail:/app/logs
+      - shared-data:/app/shared
+    networks:
+      - emailgen-network
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # tmail Provider
+  tmail:
+    build:
+      context: ./providers/tmail
+      dockerfile: Dockerfile
+    image: emailgen-tmail:latest
+    container_name: emailgen-tmail
+    env_file:
+      - ./providers/tmail/.env
+    environment:
+      - RUN_ID=${RUN_ID:-compose_run}
+      - HEADLESS=${HEADLESS:-true}
+      - VERIFICATION_TIMEOUT=${VERIFICATION_TIMEOUT:-600}
+    volumes:
+      - ./providers/tmail/artifacts:/app/artifacts
+      - ./logs/tmail:/app/logs
+      - shared-data:/app/shared
+    networks:
+      - emailgen-network
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Guerrilla Mail Provider
+  guerrillamail:
+    build:
+      context: ./providers/guerrillamail
+      dockerfile: Dockerfile
+    image: emailgen-guerrillamail:latest
+    container_name: emailgen-guerrillamail
+    env_file:
+      - ./providers/guerrillamail/.env
+    environment:
+      - RUN_ID=${RUN_ID:-compose_run}
+      - HEADLESS=${HEADLESS:-true}
+      - VERIFICATION_TIMEOUT=${VERIFICATION_TIMEOUT:-600}
+    volumes:
+      - ./providers/guerrillamail/artifacts:/app/artifacts
+      - ./logs/guerrillamail:/app/logs
+      - shared-data:/app/shared
+    networks:
+      - emailgen-network
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Mailinator Provider
+  mailinator:
+    build:
+      context: ./providers/mailinator
+      dockerfile: Dockerfile
+    image: emailgen-mailinator:latest
+    container_name: emailgen-mailinator
+    env_file:
+      - ./providers/mailinator/.env
+    environment:
+      - RUN_ID=${RUN_ID:-compose_run}
+      - HEADLESS=${HEADLESS:-true}
+      - VERIFICATION_TIMEOUT=${VERIFICATION_TIMEOUT:-600}
+    volumes:
+      - ./providers/mailinator/artifacts:/app/artifacts
+      - ./logs/mailinator:/app/logs
+      - shared-data:/app/shared
+    networks:
+      - emailgen-network
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Result Aggregator Service
+  aggregator:
+    build:
+      context: .
+      dockerfile: Dockerfile.aggregator
+    image: emailgen-aggregator:latest
+    container_name: emailgen-aggregator
+    depends_on:
+      - protonmail
+      - atomicmail
+      - tmail
+      - guerrillamail
+      - mailinator
+    volumes:
+      - ./providers:/app/providers:ro
+      - ./reports:/app/reports
+      - shared-data:/app/shared
+      - ./logs/aggregator:/app/logs
+    networks:
+      - emailgen-network
+    command: ["python3", "/app/aggregate_results.py"]
+    restart: "no"
+
+  # Monitoring Dashboard (optional)
+  monitor:
+    image: grafana/grafana:latest
+    container_name: emailgen-monitor
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-emailgen}
+      - GF_INSTALL_PLUGINS=redis-datasource
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - emailgen-network
+    profiles:
+      - monitoring
+    restart: unless-stopped
+
+  # Log Aggregator (optional)
+  loki:
+    image: grafana/loki:latest
+    container_name: emailgen-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./monitoring/loki/config.yml:/etc/loki/config.yml
+      - loki-data:/loki
+    networks:
+      - emailgen-network
+    profiles:
+      - monitoring
+    command: -config.file=/etc/loki/config.yml
+    restart: unless-stopped
+
+  # Redis for Queue Management (optional)
+  redis:
+    image: redis:alpine
+    container_name: emailgen-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - emailgen-network
+    profiles:
+      - queue
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+  # Queue Worker (optional)
+  queue-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    image: emailgen-worker:latest
+    container_name: emailgen-worker
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - WORKER_CONCURRENCY=${WORKER_CONCURRENCY:-2}
+    volumes:
+      - ./providers:/app/providers
+      - ./logs/worker:/app/logs
+      - shared-data:/app/shared
+    networks:
+      - emailgen-network
+    profiles:
+      - queue
+    restart: unless-stopped
+
+networks:
+  emailgen-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  shared-data:
+    driver: local
+  grafana-data:
+    driver: local
+  loki-data:
+    driver: local
+  redis-data:
+    driver: local

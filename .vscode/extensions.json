@@ -1,0 +1,30 @@
+{
+  "recommendations": [
+    // Essential for this project
+    "ms-python.python",
+    "ms-azuretools.vscode-docker",
+    "shd101wyy.markdown-preview-enhanced",
+    // Markdown editing
+    "yzhang.markdown-all-in-one",
+    "davidanson.vscode-markdownlint",
+    // AI Tools
+    "github.copilot",
+    "github.copilot-chat",
+    "continue.continue",
+    // Git
+    "eamodio.gitlens",
+    // Better editing
+    "streetsidesoftware.code-spell-checker",
+    "christian-kohler.path-intellisense",
+    // Shell/Bash
+    "foxundermoon.shell-format",
+    // Environment files
+    "mikestead.dotenv"
+  ],
+  "unwantedRecommendations": [
+    // Avoid formatters that might conflict
+    "ms-python.black-formatter",
+    "ms-python.autopep8",
+    "esbenp.prettier-vscode"
+  ]
+}

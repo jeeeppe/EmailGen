@@ -1,0 +1,68 @@
+{
+  "name": "EmailGen Development Profile",
+  "description": "Optimized for EmailGen provider development with browser automation context",
+  "costLevel": "free",
+  "useCase": "EmailGen provider implementation, testing, debugging",
+  "architect": {
+    "provider": "google",
+    "model": "gemini-2.5-pro",
+    "apiKeyEnv": "GOOGLE_AI_API_KEY",
+    "temperature": 0.7,
+    "maxTokens": 8000,
+    "reasoning": "Large context window (2M tokens) for analyzing provider patterns"
+  },
+  "code": {
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-coder-v3",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.4,
+    "maxTokens": 4000,
+    "reasoning": "Excellent at Playwright/Selenium browser automation code"
+  },
+  "act": {
+    "provider": "openrouter",
+    "model": "moonshotai/kimi-k2",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.3,
+    "maxTokens": 4000,
+    "reasoning": "Strong at following provider implementation patterns"
+  },
+  "projectContext": {
+    "codebaseRoot": "/Users/jeppe/Desktop/EmailGen",
+    "primaryLanguage": "Python",
+    "frameworks": ["Playwright", "Docker"],
+    "architecturePattern": "Provider-based microservices",
+    "testingFramework": "pytest"
+  },
+  "systemPrompts": {
+    "architect": "You are architecting email provider automation for the EmailGen project. Each provider follows a standard pattern: Dockerfile, main.py with Playwright automation, result.json output, and artifacts directory. Focus on: 1) Browser automation strategies, 2) CAPTCHA handling, 3) Email verification flows, 4) Error handling and retry logic.",
+    "code": "You are implementing email provider automation using Playwright in Python. Follow the existing provider pattern exactly: 1) Use standardized result.json schema, 2) Capture screenshots at key steps, 3) Handle timeouts gracefully, 4) Use stealth browser settings, 5) Document CAPTCHA encounters. Reference ProtonMail (506 lines) as the gold standard implementation.",
+    "act": "You are executing provider implementation tasks for EmailGen. Maintain consistency with existing providers: 1) Match directory structure exactly, 2) Use same environment variable names, 3) Follow screenshot naming conventions, 4) Respect timeout configurations, 5) Update provider-specific README with findings."
+  },
+  "preloadedKnowledge": [
+    "Provider pattern: Debian-based Docker container with Playwright",
+    "Standard result.json schema with provider, type, account_identifier, encountered, errors",
+    "CAPTCHA handling: OCR (Tesseract) + optional API fallback",
+    "Artifacts: screenshots, logs, credentials.txt",
+    "4/5 providers fully implemented: ProtonMail, tmail, Guerrilla Mail, Mailinator",
+    "AtomicMail needs completion: basic signup done, inbox access needed"
+  ],
+  "commonTasks": {
+    "newProvider": "Analyze signup flow → Plan automation steps → Implement main.py → Test CAPTCHA → Verify inbox → Document",
+    "debugging": "Review screenshots → Check browser console → Verify selectors → Test timeouts → Add error handling",
+    "refactoring": "Extract common patterns → Create base class → Update providers → Run tests → Validate results"
+  },
+  "bestPractices": [
+    "Always capture screenshots at: signup form, CAPTCHA, inbox view, errors",
+    "Use wait_for_load_state('networkidle') after navigation",
+    "Implement retry logic for flaky selectors",
+    "Document provider-specific quirks in result.json notes",
+    "Test with HEADLESS=false first for debugging",
+    "Verify result.json schema compliance"
+  ],
+  "knownChallenges": {
+    "protonmail": "Complex CAPTCHA system, aggressive rate limiting",
+    "atomicmail": "Needs inbox access implementation",
+    "allProviders": "Anti-bot detection, IP reputation issues"
+  }
+}

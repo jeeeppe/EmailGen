@@ -1,0 +1,206 @@
+{
+  "models": [
+    {
+      "title": "Claude 3.5 Sonnet",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "apiKey": "[YOUR_ANTHROPIC_API_KEY]"
+    },
+    {
+      "title": "GPT-4 Turbo",
+      "provider": "openai",
+      "model": "gpt-4-turbo-preview",
+      "apiKey": "[YOUR_OPENAI_API_KEY]"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "Starcoder 2 3B",
+    "provider": "ollama",
+    "model": "starcoder2:3b"
+  },
+  "embeddingsProvider": {
+    "provider": "transformers.js"
+  },
+  "customCommands": [
+    {
+      "name": "test-provider",
+      "description": "Test email provider in Docker",
+      "prompt": "I'm testing the {{currentFile}} provider. Help me:\n1. Build the Docker image\n2. Run the container\n3. Check the results\n\nProvider directory: {{currentDir}}\n\nPlease provide the commands and explain what to look for in the results."
+    },
+    {
+      "name": "debug-playwright",
+      "description": "Debug Playwright automation issues",
+      "prompt": "I'm having issues with Playwright automation in {{currentFile}}. Help me debug:\n\nError context:\n```\n{{highlightedCode}}\n```\n\nPlease suggest:\n1. Better selectors\n2. Wait strategies\n3. Anti-detection techniques\n4. Screenshot capture points"
+    },
+    {
+      "name": "implement-provider",
+      "description": "Implement new email provider",
+      "prompt": "Help me implement a new email provider. Current provider: {{currentDir}}\n\nI need to:\n1. Set up browser automation with Playwright\n2. Handle signup flow\n3. Deal with CAPTCHAs if present\n4. Access inbox\n5. Output standard result.json\n\nPlease provide the implementation following the EmailGen patterns."
+    },
+    {
+      "name": "captcha-solver",
+      "description": "Implement CAPTCHA solving",
+      "prompt": "Help me implement CAPTCHA solving for {{currentFile}}. I need:\n\n1. OCR with Tesseract (already in Docker)\n2. Image preprocessing with Pillow\n3. Optional third-party API integration\n4. Proper error handling\n\nCurrent code:\n```python\n{{highlightedCode}}\n```"
+    },
+    {
+      "name": "docker-optimize",
+      "description": "Optimize Docker build",
+      "prompt": "Help me optimize the Dockerfile in {{currentDir}}:\n\n1. Reduce image size\n2. Speed up builds with caching\n3. Ensure all Playwright dependencies are included\n4. Add debugging tools\n\nCurrent Dockerfile:\n```dockerfile\n{{currentFile}}\n```"
+    }
+  ],
+  "contextProviders": [
+    {
+      "name": "codebase",
+      "params": {
+        "nRetrieve": 25,
+        "nFinal": 10,
+        "useReranking": true
+      }
+    },
+    {
+      "name": "folder"
+    },
+    {
+      "name": "open"
+    },
+    {
+      "name": "terminal"
+    },
+    {
+      "name": "problems",
+      "params": {
+        "severities": ["error", "warning"]
+      }
+    },
+    {
+      "name": "exec",
+      "params": {
+        "commands": [
+          {
+            "label": "Docker containers",
+            "command": "docker ps -a | grep emailgen"
+          },
+          {
+            "label": "Last provider result",
+            "command": "cat {{currentDir}}/result.json 2>/dev/null | python3 -m json.tool"
+          },
+          {
+            "label": "Provider artifacts",
+            "command": "ls -la {{currentDir}}/artifacts/ 2>/dev/null"
+          },
+          {
+            "label": "Docker logs",
+            "command": "docker logs emailgen-$(basename {{currentDir}}) 2>&1 | tail -50"
+          }
+        ]
+      }
+    }
+  ],
+  "slashCommands": [
+    {
+      "name": "docker-build",
+      "description": "Build Docker image for current provider",
+      "run": "cd {{currentDir}} && docker build -t emailgen-$(basename {{currentDir}}) . && echo 'Build complete!'"
+    },
+    {
+      "name": "docker-run",
+      "description": "Run provider container",
+      "run": "cd {{currentDir}} && ./run.sh"
+    },
+    {
+      "name": "docker-shell",
+      "description": "Open shell in provider container",
+      "run": "docker exec -it emailgen-$(basename {{currentDir}}) /bin/bash"
+    },
+    {
+      "name": "view-screenshots",
+      "description": "Open screenshots from last run",
+      "run": "open {{currentDir}}/artifacts/*.png"
+    },
+    {
+      "name": "clean-artifacts",
+      "description": "Clean provider artifacts",
+      "run": "rm -rf {{currentDir}}/artifacts/* && echo 'Artifacts cleaned'"
+    },
+    {
+      "name": "test-ocr",
+      "description": "Test OCR on CAPTCHA image",
+      "run": "docker run --rm -v {{currentDir}}/artifacts:/artifacts emailgen-$(basename {{currentDir}}) python3 -c \"import pytesseract; from PIL import Image; import os; imgs = [f for f in os.listdir('/artifacts') if 'captcha' in f.lower() and f.endswith('.png')]; print('\\n'.join([f'{img}: {pytesseract.image_to_string(Image.open(f'/artifacts/{img}'))}' for img in imgs])) if imgs else print('No CAPTCHA images found')\""
+    },
+    {
+      "name": "compare-providers",
+      "description": "Compare all provider implementations",
+      "run": "for dir in providers/*/; do echo \"=== $(basename $dir) ===\"; wc -l $dir/main.py 2>/dev/null; grep -h '\"type\":' $dir/result.json 2>/dev/null; echo; done"
+    }
+  ],
+  "rules": [
+    {
+      "pattern": "**/providers/**/main.py",
+      "instructions": [
+        "This is a Playwright browser automation script for email account creation.",
+        "Always use the standard result.json output format with all required fields.",
+        "Capture screenshots at: signup form, CAPTCHA (if present), inbox view, errors.",
+        "Use stealth techniques to avoid bot detection.",
+        "Handle timeouts gracefully with configurable durations.",
+        "Log all important steps for debugging."
+      ]
+    },
+    {
+      "pattern": "**/providers/**/Dockerfile",
+      "instructions": [
+        "Base image must be debian:stable-slim for consistency.",
+        "Include Playwright browser dependencies.",
+        "Add Tesseract OCR for CAPTCHA handling.",
+        "Create /app/artifacts directory for output.",
+        "Use pip3 install --no-cache-dir to reduce image size.",
+        "Install Playwright browsers after pip install."
+      ]
+    },
+    {
+      "pattern": "**/providers/**/*.env*",
+      "instructions": [
+        "Never commit actual .env files, only .env.example.",
+        "Standard variables: RUN_ID, HTTP_PROXY, HTTPS_PROXY, CAPTCHA_API_KEY.",
+        "Provider-specific variables should be documented.",
+        "Use sensible defaults where possible."
+      ]
+    },
+    {
+      "pattern": "**/providers/**/run.sh",
+      "instructions": [
+        "Should handle Docker build and run in one command.",
+        "Mount artifacts directory for output persistence.",
+        "Pass environment variables from .env file.",
+        "Clean up containers after completion.",
+        "Copy result.json to provider root directory."
+      ]
+    }
+  ],
+  "allowAnonymousTelemetry": false,
+  "docs": [
+    {
+      "name": "EmailGen Project Docs",
+      "startUrl": "file:///Users/jeppe/Desktop/EmailGen/CLAUDE.md"
+    },
+    {
+      "name": "Playwright Python",
+      "startUrl": "https://playwright.dev/python/docs/intro"
+    },
+    {
+      "name": "Docker Documentation",
+      "startUrl": "https://docs.docker.com/engine/reference/builder/"
+    }
+  ],
+  "experimental": {
+    "dockerContextProvider": {
+      "enabled": true,
+      "containerPatterns": ["emailgen-*"],
+      "autoAttach": true,
+      "includeLogs": true,
+      "logTailLines": 100
+    },
+    "githubCopilotIntegration": {
+      "enabled": false
+    }
+  }
+}

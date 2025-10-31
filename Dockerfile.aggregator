@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    jq \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy aggregation script
+COPY aggregate_results.py /app/
+
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    pandas \
+    tabulate \
+    jsonschema
+
+# Create necessary directories
+RUN mkdir -p /app/reports /app/logs
+
+# Set environment
+ENV PYTHONUNBUFFERED=1
+
+# Run aggregator
+CMD ["python3", "/app/aggregate_results.py"]

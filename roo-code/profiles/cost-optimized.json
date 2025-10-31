@@ -1,0 +1,43 @@
+{
+  "name": "Cost-Optimized Profile",
+  "description": "All free models optimized for large-scale operations",
+  "costLevel": "free",
+  "useCase": "Large-scale refactoring, bulk operations, documentation",
+  "architect": {
+    "provider": "google",
+    "model": "gemini-2.5-flash-preview",
+    "apiKeyEnv": "GOOGLE_AI_API_KEY",
+    "temperature": 0.7,
+    "maxTokens": 8000,
+    "reasoning": "Fast, free planning with good reasoning"
+  },
+  "code": {
+    "provider": "openrouter",
+    "model": "mistralai/mistral-devstral-small",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.4,
+    "maxTokens": 4000,
+    "reasoning": "Optimized for smaller, focused code tasks"
+  },
+  "act": {
+    "provider": "openrouter",
+    "model": "moonshotai/kimi-k2",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.3,
+    "maxTokens": 4000,
+    "reasoning": "Best free model for execution and task completion"
+  },
+  "useCases": [
+    "Generating tests for all providers",
+    "Adding documentation across codebase",
+    "Refactoring with established patterns",
+    "Code style standardization",
+    "Repetitive implementation tasks"
+  ],
+  "performance": {
+    "speed": "Fast - Flash models prioritize speed",
+    "quality": "Good for well-defined tasks",
+    "cost": "$0 - all free tiers",
+    "scalability": "Excellent for bulk operations"
+  }
+}

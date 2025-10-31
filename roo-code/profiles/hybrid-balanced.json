@@ -1,0 +1,41 @@
+{
+  "name": "Hybrid Balanced Profile",
+  "description": "Mixes premium and free models for cost-effective daily development",
+  "costLevel": "medium",
+  "useCase": "Daily development with strategic planning needs",
+  "architect": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "temperature": 0.7,
+    "maxTokens": 8000,
+    "reasoning": "Premium model for critical architectural decisions"
+  },
+  "code": {
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-coder-v3",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.4,
+    "maxTokens": 4000,
+    "reasoning": "Free but high-quality code generation"
+  },
+  "act": {
+    "provider": "openrouter",
+    "model": "moonshotai/kimi-k2",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.3,
+    "maxTokens": 4000,
+    "reasoning": "Free Kimi K2 excels at following well-defined plans"
+  },
+  "strategy": {
+    "description": "Pay for strategic thinking, use free models for execution",
+    "costSavings": "~70% compared to all-premium",
+    "qualityTradeoff": "Minimal - free models excel at execution tasks"
+  },
+  "notes": [
+    "Best balance of cost and performance",
+    "Claude for planning ensures high-quality architecture",
+    "Free models handle the bulk of coding work",
+    "Ideal for production development cycles"
+  ]
+}

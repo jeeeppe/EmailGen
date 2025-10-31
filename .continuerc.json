@@ -1,0 +1,148 @@
+{
+  "models": [
+    {
+      "title": "Claude 3.5 Sonnet",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "apiKey": "[API_KEY]"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "Starcoder 2 3B",
+    "provider": "ollama",
+    "model": "starcoder2:3b"
+  },
+  "embeddingsProvider": {
+    "provider": "transformers.js"
+  },
+  "reranker": {
+    "name": "voyage",
+    "params": {
+      "apiKey": "[API_KEY]"
+    }
+  },
+  "customCommands": [
+    {
+      "name": "test-provider",
+      "description": "Test the current email provider",
+      "prompt": "Help me test the email provider in the current directory. Run the Docker container and check the results.",
+      "shell": "cd {{currentDir}} && ./run.sh"
+    },
+    {
+      "name": "check-artifacts",
+      "description": "Check artifacts from last provider run",
+      "prompt": "Show me the artifacts from the last run including screenshots and result.json",
+      "shell": "ls -la {{currentDir}}/artifacts/"
+    },
+    {
+      "name": "docker-logs",
+      "description": "Show Docker logs for current provider",
+      "prompt": "Show me the Docker logs for the current email provider",
+      "shell": "docker logs emailgen-$(basename {{currentDir}})"
+    },
+    {
+      "name": "build-provider",
+      "description": "Build Docker image for current provider",
+      "prompt": "Build the Docker image for the current email provider",
+      "shell": "cd {{currentDir}} && docker build -t emailgen-$(basename {{currentDir}}) ."
+    }
+  ],
+  "WireGuardKeys": {
+    "enabled": true,
+    "devices": [
+      { 
+        "name": "Rapid Toucan",
+        "private_key": "[WG_PRIVATE_KEY]",
+        "public_key": "[WG_PUBLIC_KEY]",
+        "address": "[WG_ADDRESS]"
+      },
+      {
+        "name": "Rapid Touch",
+        "private_key": "[WG_PRIVATE_KEY_2]",
+        "public_key": "[WG_PUBLIC_KEY_2]",
+        "address": "[WG_ADDRESS_2]"
+      }
+    ],
+    "device_peer": {
+      "public_key": "[WG_PEER_PUBLIC_KEY]",
+      "endpoint": "[WG_PEER_ENDPOINT]",
+      "allowed_ips": "[WG_PEER_ALLOWED_IPS]"
+    },
+    "dns": ["[WG_DNS]"]
+  },
+  "useWireGuardForLLM": true,
+
+  "contextProviders": [
+    {
+      "name": "codebase",
+      "params": {
+        "nRetrieve": 25,
+        "nFinal": 10,
+        "useReranking": true
+      }
+    },
+    {
+      "name": "folder",
+      "params": {}
+    },
+    {
+      "name": "open",
+      "params": {}
+    },
+    {
+      "name": "terminal",
+      "params": {}
+    },
+    {
+      "name": "docker",
+      "params": {
+        "containerPatterns": ["emailgen-*"],
+        "includeContainerLogs": true
+      }
+    }
+  ],
+  "slashCommands": [
+    {
+      "name": "docker-exec",
+      "description": "Execute command in provider container",
+      "run": "docker exec -it emailgen-$(basename {{currentDir}}) {{input}}"
+    },
+    {
+      "name": "view-result",
+      "description": "View the result.json from last run",
+      "run": "cat {{currentDir}}/result.json | python3 -m json.tool"
+    },
+    {
+      "name": "captcha-debug",
+      "description": "Debug CAPTCHA handling",
+      "run": "ls -la {{currentDir}}/artifacts/*captcha* && file {{currentDir}}/artifacts/*captcha*"
+    }
+  ],
+  "rules": [
+    {
+      "pattern": "**/providers/**/main.py",
+      "instructions": "This is a browser automation script for email account creation. Follow the standard result.json output format and capture screenshots at key steps."
+    },
+    {
+      "pattern": "**/providers/**/Dockerfile",
+      "instructions": "Maintain debian:stable-slim base image. Include Playwright and any provider-specific dependencies like Tesseract for OCR."
+    },
+    {
+      "pattern": "**/providers/**/*.env",
+      "instructions": "Never commit .env files. Use .env.example as template. Standard variables: RUN_ID, HTTP_PROXY, HTTPS_PROXY, CAPTCHA_API_KEY."
+    }
+  ],
+  "allowAnonymousTelemetry": false,
+  "docs": [
+    {
+      "name": "EmailGen Documentation",
+      "startUrl": "file:///Users/jeppe/Desktop/EmailGen/CLAUDE.md",
+      "faviconUrl": "https://playwright.dev/img/playwright-logo.svg"
+    },
+    {
+      "name": "Playwright Documentation",
+      "startUrl": "https://playwright.dev/python/docs/intro",
+      "faviconUrl": "https://playwright.dev/img/playwright-logo.svg"
+    }
+  ]
+}

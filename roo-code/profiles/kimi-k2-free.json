@@ -1,0 +1,45 @@
+{
+  "name": "Kimi K2 Free Profile",
+  "description": "Uses Kimi K2 and other free models for zero-cost development",
+  "costLevel": "free",
+  "useCase": "Development, testing, experimentation, learning",
+  "architect": {
+    "provider": "google",
+    "model": "gemini-2.5-flash-preview",
+    "apiKeyEnv": "GOOGLE_AI_API_KEY",
+    "temperature": 0.7,
+    "maxTokens": 8000,
+    "reasoning": "Free model with strong reasoning for planning"
+  },
+  "code": {
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-coder-v3",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.4,
+    "maxTokens": 4000,
+    "reasoning": "Free, excellent code generation capabilities"
+  },
+  "act": {
+    "provider": "openrouter",
+    "model": "moonshotai/kimi-k2",
+    "apiKeyEnv": "OPENROUTER_API_KEY",
+    "temperature": 0.3,
+    "maxTokens": 4000,
+    "reasoning": "Kimi K2 excels at execution tasks - 65.8% SWE-bench accuracy"
+  },
+  "alternativeActConfig": {
+    "comment": "If you have direct Moonshot API access, use this instead",
+    "provider": "openai-compatible",
+    "baseURL": "https://api.moonshot.cn/v1",
+    "model": "kimi-k2-0905",
+    "apiKeyEnv": "MOONSHOT_API_KEY",
+    "temperature": 0.3,
+    "maxTokens": 4000
+  },
+  "notes": [
+    "All models in this profile are free or have generous free tiers",
+    "Kimi K2 is specifically optimized for execution tasks",
+    "Performance comparable to paid models for many tasks",
+    "OpenRouter provides unified access to multiple free models"
+  ]
+}

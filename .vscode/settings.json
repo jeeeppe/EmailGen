@@ -1,0 +1,27 @@
+{
+  // Quick access settings for when opened as folder (not workspace)
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 3000,
+  "editor.formatOnSave": false,
+  "editor.wordWrap": "on",
+  "editor.bracketPairColorization.enabled": true,
+
+  // Python settings
+  "python.linting.enabled": false,
+  "python.formatting.provider": "none",
+
+  // Markdown
+  "markdown.preview.breaks": true,
+  "markdown-preview-enhanced.automaticallyShowPreviewOfMarkdownBeingEdited": false,
+
+  // AI tools compatibility
+  "editor.suggestSelection": "first",
+  "editor.acceptSuggestionOnCommitCharacter": false,
+
+  // Search excludes
+  "search.exclude": {
+    "**/artifacts": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  }
+}

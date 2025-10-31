@@ -1,0 +1,38 @@
+[
+  // Useful keybindings for AI-assisted development
+  {
+    "key": "cmd+shift+m",
+    "command": "markdown-preview-enhanced.openPreviewToTheSide",
+    "when": "editorLangId == markdown"
+  },
+  {
+    "key": "cmd+k cmd+r",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Run Provider"
+  },
+  {
+    "key": "cmd+k cmd+b",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Build Docker Image"
+  },
+  {
+    "key": "cmd+k cmd+a",
+    "command": "workbench.action.tasks.runTask",
+    "args": "View Provider Artifacts"
+  },
+  {
+    "key": "alt+shift+f",
+    "command": "-editor.action.formatDocument",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "cmd+k cmd+d",
+    "command": "editor.action.addSelectionToNextFindMatch",
+    "when": "editorFocus"
+  },
+  {
+    "key": "cmd+shift+l",
+    "command": "editor.action.selectHighlights",
+    "when": "editorFocus"
+  }
+]

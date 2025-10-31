@@ -1,0 +1,35 @@
+{
+  "name": "API Premium Profile",
+  "description": "Uses premium paid API models for maximum performance",
+  "costLevel": "high",
+  "useCase": "Production work, complex refactoring, critical features",
+  "architect": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "temperature": 0.7,
+    "maxTokens": 8000,
+    "reasoning": "Best planning and architectural decisions"
+  },
+  "code": {
+    "provider": "openai",
+    "model": "gpt-4-turbo",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "temperature": 0.4,
+    "maxTokens": 4000,
+    "reasoning": "High-quality code generation"
+  },
+  "act": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "temperature": 0.3,
+    "maxTokens": 4000,
+    "reasoning": "Reliable execution and task completion"
+  },
+  "fallback": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-4",
+    "apiKeyEnv": "OPENROUTER_API_KEY"
+  }
+}
