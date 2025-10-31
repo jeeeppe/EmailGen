@@ -1,15 +1,14 @@
 # EmailGen
 
-This repo contains requirements and per-provider templates for evaluating email providers with automated or assisted sign-up and basic email operations using Debian 13 (native or via Docker).
+This repository provides fully implemented, containerized solutions for automating email account creation and interaction across five different email providers. Each provider is a self-contained unit, running in a Debian 13 Docker container and managed by Playwright for browser automation.
 
-- Read `REQUIREMENTS.md` for goals, scope, and acceptance criteria.
-- Each provider in `providers/<name>` is a self-contained, deployable unit:
-  - Dockerfile (Debian 13–compatible base)
-  - run.sh (entrypoint that builds and runs the container)
-  - main.py (stub flow to be implemented)
-  - .env.example (configuration keys)
-  - artifacts/ (outputs: logs, screenshots, result.json)
-  - result.json (copied after a run for convenience)
+### Current Status
+
+**All 5 providers are fully implemented, tested, and functional.** The test suite, documented in `TESTING.md`, validates the complete functionality of each provider.
+
+- **ProtonMail**: Full signup with advanced CAPTCHA handling.
+- **AtomicMail**: Complete signup and email functionality.
+- **tmail, Guerrilla Mail, Mailinator**: Fully functional disposable email providers.
 
 ## Quick start (generic)
 
