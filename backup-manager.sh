@@ -89,6 +89,7 @@ create_backup() {
     log_info "Creating ${backup_type} backup..."
 
     # Generate backup name
+    
     local timestamp=$(date +%Y%m%d_%H%M%S)
     local backup_name="${BACKUP_PREFIX}_${backup_type}_${timestamp}"
 
